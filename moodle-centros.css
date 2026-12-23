@@ -1563,4 +1563,276 @@
   }
 
   
+
+  /* ---------- v3.1 Login Page (#page-login-index, theme_moove) ---------- */
+
+  /* 1. Right login card (#loginbox / .panel-login): sleek frosted dark glass */
+  #page-login-index #loginbox,
+  #page-login-index .panel-login,
+  #page-login-index .container.panel-login {
+    background: rgba(12, 16, 24, 0.42) !important;
+    background-color: rgba(12, 16, 24, 0.42) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32) !important;
+    padding: 2rem 2rem 1.75rem 2rem !important;
+    color: var(--mc-text) !important;
+  }
+
+  /* Login notice ("Para acceder a Jaén 25, Pulse aquí") */
+  #page-login-index .existe_message_login {
+    background: rgba(250, 204, 21, 0.1) !important;
+    border: 1px solid rgba(250, 204, 21, 0.32) !important;
+    border-radius: 10px !important;
+    padding: 0.55rem 0.85rem !important;
+    margin-bottom: 1.25rem !important;
+    color: #fef3c7 !important;
+    font-size: 0.9rem !important;
+  }
+  #page-login-index .existe_message_login a {
+    color: #7dd3fc !important;
+    font-weight: 600 !important;
+  }
+
+  /* Moodle Centros logo inside login card: crisp light pill badge */
+  #page-login-index .login_imagen {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background: rgba(248, 250, 252, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    border-radius: 14px !important;
+    padding: 10px 18px !important;
+    margin: 0.25rem auto 1rem auto !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+  }
+  #page-login-index .login_imagen img {
+    filter: none !important;
+    display: block !important;
+  }
+  #page-login-index .titulo_login_imagen {
+    text-align: center !important;
+  }
+
+  /* Title ("Acceso Moodle Centros Jaén") */
+  #page-login-index .login_titulo,
+  #page-login-index .login_titulo * {
+    color: #f8fafc !important;
+    font-weight: 600 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* Login buttons & form inputs ("Otro tipo de acceso") */
+  #page-login-index .btn-login {
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    padding: 0.65rem 1.2rem !important;
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.25) !important;
+  }
+  #page-login-index .btn-other {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #f8fafc !important;
+    box-shadow: none !important;
+  }
+  #page-login-index .btn-other:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+  }
+
+  /* 2. Left marketing carousel (#carouselIndicators) */
+  #page-login-index #carouselIndicators {
+    position: relative !important;
+    overflow: visible !important;
+    padding: 0 28px !important;
+  }
+  #page-login-index #carouselIndicators .carousel-inner {
+    overflow: visible !important;
+    border-radius: 20px !important;
+  }
+  #page-login-index #carouselIndicators .card.carousel-item {
+    background: rgba(12, 16, 24, 0.42) !important;
+    background-color: rgba(12, 16, 24, 0.42) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28) !important;
+    overflow: visible !important;
+    padding: 2.75rem 1.75rem 2.25rem 1.75rem !important;
+    min-height: 360px !important;
+  }
+  #page-login-index #carouselIndicators .card.carousel-item .card-body {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.75rem 0 0 0 !important;
+  }
+  #page-login-index #carouselIndicators .card-marketing-icon {
+    position: absolute !important;
+    top: -32px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 5 !important;
+    background: rgba(248, 250, 252, 0.94) !important;
+    border-radius: 999px !important;
+    padding: 6px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+    overflow: visible !important;
+  }
+  #page-login-index #carouselIndicators .card-marketing-icon img {
+    display: block !important;
+    filter: none !important;
+  }
+
+  /* Compact circular prev/next arrows centered vertically on edges */
+  #page-login-index #carouselIndicators .carousel-control-prev,
+  #page-login-index #carouselIndicators .carousel-control-next {
+    width: 36px !important;
+    height: 36px !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    background: rgba(14, 18, 28, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 999px !important;
+    opacity: 0.92 !important;
+    backdrop-filter: blur(10px) !important;
+    z-index: 6 !important;
+  }
+  #page-login-index #carouselIndicators .carousel-control-prev {
+    left: 8px !important;
+  }
+  #page-login-index #carouselIndicators .carousel-control-next {
+    right: 8px !important;
+  }
+  #page-login-index #carouselIndicators .carousel-control-prev:hover,
+  #page-login-index #carouselIndicators .carousel-control-next:hover {
+    background: rgba(34, 197, 94, 0.45) !important;
+    border-color: rgba(74, 222, 128, 0.65) !important;
+    opacity: 1 !important;
+  }
+
+  /* Clean bottom indicator bars */
+  #page-login-index #carouselIndicators .carousel-indicators {
+    bottom: 14px !important;
+  }
+  #page-login-index #carouselIndicators .carousel-indicators button,
+  #page-login-index #carouselIndicators .carousel-indicators [data-bs-target] {
+    background-color: rgba(255, 255, 255, 0.32) !important;
+    border: none !important;
+    height: 4px !important;
+    border-radius: 999px !important;
+  }
+  #page-login-index #carouselIndicators .carousel-indicators .active {
+    background-color: var(--mc-accent-soft) !important;
+  }
+
+  /* ---------- v3.2 Login Page Final Polish ---------- */
+
+  /* 1. Clear the white INNER wrapper inside #loginbox / .panel-login */
+  #page-login-index #loginbox > *,
+  #page-login-index #loginbox > * > *,
+  #page-login-index .panel-login > *,
+  #page-login-index .panel-login > * > *,
+  #page-login-index .login-wrapper,
+  #page-login-index .login-wrapper > *,
+  #page-login-index .login-container,
+  #page-login-index .loginform,
+  #page-login-index .card-block {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  /* Keep our styled elements inside #loginbox crisp! */
+  #page-login-index #loginbox .existe_message_login {
+    background: rgba(250, 204, 21, 0.14) !important;
+    background-color: rgba(250, 204, 21, 0.14) !important;
+    border: 1px solid rgba(250, 204, 21, 0.35) !important;
+    color: #fef3c7 !important;
+  }
+  #page-login-index #loginbox .login_imagen {
+    background: rgba(248, 250, 252, 0.94) !important;
+    background-color: rgba(248, 250, 252, 0.94) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+  }
+  #page-login-index #loginbox .btn-primary:not(.btn-other) {
+    background: rgba(22, 163, 74, 0.85) !important;
+    background-color: rgba(22, 163, 74, 0.85) !important;
+    border: 1px solid rgba(74, 222, 128, 0.5) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28) !important;
+  }
+  #page-login-index #loginbox .btn-other {
+    background: rgba(255, 255, 255, 0.1) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #f8fafc !important;
+  }
+  #page-login-index #loginbox .btn-other:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+  }
+  #page-login-index #loginbox input.form-control {
+    background: rgba(10, 14, 22, 0.55) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    color: #f8fafc !important;
+  }
+
+  /* 2. Dead-center chevron icons inside carousel circular buttons */
+  #page-login-index #carouselIndicators .carousel-control-prev,
+  #page-login-index #carouselIndicators .carousel-control-next {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    width: 38px !important;
+    height: 38px !important;
+  }
+  #page-login-index #carouselIndicators .carousel-control-prev {
+    left: 10px !important;
+  }
+  #page-login-index #carouselIndicators .carousel-control-next {
+    right: 10px !important;
+  }
+  #page-login-index #carouselIndicators .carousel-control-prev > *,
+  #page-login-index #carouselIndicators .carousel-control-next > * {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 18px !important;
+    height: 18px !important;
+    line-height: 1 !important;
+  }
+  #page-login-index #carouselIndicators .carousel-control-prev .icon,
+  #page-login-index #carouselIndicators .carousel-control-next .icon,
+  #page-login-index #carouselIndicators .carousel-control-prev::after,
+  #page-login-index #carouselIndicators .carousel-control-next::after {
+    margin: 0 !important;
+    vertical-align: middle !important;
+  }
+
+  /* 3. Center top red warning icon perfectly inside its circular badge */
+  #page-login-index #carouselIndicators .card-marketing-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 64px !important;
+    height: 64px !important;
+    top: -32px !important;
+    padding: 0 !important;
+  }
+  #page-login-index #carouselIndicators .card-marketing-icon img {
+    width: 44px !important;
+    height: 44px !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+  }
 }

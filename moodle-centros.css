@@ -1,0 +1,1200 @@
+/* ==========================================================================
+   Moodle Centros (Junta de Andalucía) - Translucent Glass Dark Theme (v2)
+   Target: educacionadistancia.juntadeandalucia.es
+   ========================================================================== */
+
+@-moz-document domain("educacionadistancia.juntadeandalucia.es") {
+  :root {
+    --mc-glass-bg: rgba(12, 16, 24, 0.34);
+    --mc-glass-bg-card: rgba(12, 16, 24, 0.38);
+    --mc-glass-bg-strong: rgba(12, 16, 24, 0.68);
+    --mc-glass-bg-soft: rgba(255, 255, 255, 0.07);
+    --mc-glass-bg-hover: rgba(255, 255, 255, 0.14);
+    --mc-glass-border: rgba(255, 255, 255, 0.13);
+    --mc-glass-border-strong: rgba(255, 255, 255, 0.24);
+    --mc-text: #f8fafc;
+    --mc-text-muted: #cbd5e1;
+    --mc-text-dim: #94a3b8;
+    --mc-accent: #22c55e;       /* Moodle Centros green */
+    --mc-accent-soft: #4ade80;
+    --mc-link: #7dd3fc;
+    --mc-link-hover: #bae6fd;
+    --mc-radius: 14px;
+    --mc-radius-sm: 10px;
+    color-scheme: dark !important;
+  }
+
+  /* Scrollbars */
+  * {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent !important;
+  }
+
+  /* ---------- Transparent Base Layers (let Zen Acrylic show through) ---------- */
+  html,
+  body,
+  #page-wrapper,
+  #page,
+  #page-content,
+  #page-header,
+  #region-main-box,
+  #region-main,
+  #topofscroll,
+  .main-inner,
+  [role="main"],
+  .drawercontent,
+  #nav-drawer,
+  .container,
+  .container-fluid,
+  #page.drawers .main-inner,
+  .pagelayout-standard #page.drawers .main-inner,
+  .pagelayout-course #page.drawers .main-inner,
+  .pagelayout-mydashboard #page.drawers .main-inner,
+  .pagelayout-incourse #page.drawers .main-inner {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: var(--mc-glass-border) !important;
+    box-shadow: none !important;
+  }
+
+  /* Kill stubborn white/light utility backgrounds everywhere (incl. inline styles) */
+  .bg-white,
+  .bg-light,
+  .bg-gray,
+  .bg-grey,
+  .bg-body,
+  .bg-primary-light,
+  .bg-secondary-light,
+  [style*="background-color: rgb(255, 255, 255)"],
+  [style*="background-color:#fff"],
+  [style*="background-color: #fff"],
+  [style*="background-color:#ffffff"],
+  [style*="background-color: #ffffff"],
+  [style*="background: white"],
+  [style*="background:#fff"],
+  [style*="background: #fff"],
+  [style*="background-color: white"] {
+    background: var(--mc-glass-bg-soft) !important;
+    background-color: var(--mc-glass-bg-soft) !important;
+  }
+
+  /* Global text readability */
+  body,
+  p,
+  span,
+  div,
+  li,
+  td,
+  th,
+  label,
+  h1, h2, h3, h4, h5, h6,
+  .h1, .h2, .h3, .h4, .h5, .h6,
+  .text-dark,
+  .text-body,
+  .text-black {
+    color: var(--mc-text) !important;
+  }
+
+  .text-muted,
+  .text-secondary,
+  small,
+  .small,
+  .dimmed,
+  .dimmed_text {
+    color: var(--mc-text-muted) !important;
+  }
+
+  /* Links */
+  a {
+    color: var(--mc-link) !important;
+  }
+  a:hover,
+  a:focus {
+    color: var(--mc-link-hover) !important;
+    text-decoration-color: rgba(186, 230, 253, 0.55) !important;
+  }
+
+  /* ---------- Top Navigation Bar ---------- */
+  header.navbar,
+  .navbar.fixed-top,
+  header#page-header .card {
+    background: rgba(10, 14, 22, 0.44) !important;
+    background-color: rgba(10, 14, 22, 0.44) !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16) !important;
+  }
+
+  .primary-navigation,
+  .secondary-navigation {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+  }
+
+  .navbar .nav-link,
+  .moremenu .nav-link,
+  .navbar-brand,
+  .navbar .site-name,
+  .usermenu .usertext,
+  .editmode-switch-form label {
+    color: var(--mc-text) !important;
+  }
+
+  /* Fix dark blue/gray icons in top-right navbar (grad cap, ?, bell, mail, caret) */
+  .navbar .icon,
+  .navbar i,
+  .navbar .fa,
+  .navbar .fa-solid,
+  .navbar .fa-regular,
+  .navbar svg,
+  .navbar-nav .nav-link i,
+  .popover-region-toggle .icon,
+  .usermenu .dropdown-toggle::after {
+    color: #e2e8f0 !important;
+    fill: #e2e8f0 !important;
+  }
+  .navbar .popover-region-toggle:hover .icon,
+  .navbar a:hover .icon,
+  .navbar a:hover i {
+    color: #ffffff !important;
+  }
+
+  /* Monochrome dark course-list & navbar icons -> crisp white */
+  .block_course_list img.icon,
+  .block_myprofile img.icon,
+  .navbar img.icon:not(.userpicture),
+  .popover-region img.icon,
+  .help-icon img.icon {
+    filter: brightness(0) invert(0.92) !important;
+  }
+
+  .moremenu .nav-link:hover,
+  .moremenu .nav-link:focus,
+  .navbar .nav-link:hover {
+    background: var(--mc-glass-bg-soft) !important;
+    border-radius: 8px !important;
+  }
+
+  .moremenu .nav-link.active,
+  .moremenu .nav-link.active:focus,
+  .secondary-navigation .nav-link.active {
+    color: #ffffff !important;
+    background: transparent !important;
+    border-color: transparent transparent var(--mc-accent) transparent !important;
+    border-bottom-width: 3px !important;
+  }
+
+  /* Moodle Centros brand logo stays sharp */
+  .navbar-brand img,
+  .logo img {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)) !important;
+  }
+
+  /* ---------- Glass Cards & Avoid Heavy Double-Layering ---------- */
+  .block,
+  .block_myoverview,
+  .block_myoverview > .card,
+  .card,
+  .well,
+  .box,
+  .generalbox,
+  .login-container {
+    background: var(--mc-glass-bg) !important;
+    background-color: var(--mc-glass-bg) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: var(--mc-radius) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.14) !important;
+  }
+
+  /* Nested cards/sections inside an already-glass container stay light! */
+  .card .card-body,
+  .card .card-header,
+  .card .card-footer,
+  .block .card-body,
+  .block .content,
+  .block_myoverview .card .card,
+  .block_myoverview [data-region="courses-view"],
+  .block_myoverview [data-region="paged-content-page"],
+  .list-group,
+  .course-section .course-section-header,
+  .course-section .content,
+  .activity-item .activity-basis,
+  .no-overflow {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: var(--mc-glass-border) !important;
+    box-shadow: none !important;
+  }
+
+  /* ---------- Dashboard Course Cards (FIX white title strip!) ---------- */
+  .dashboard-card,
+  .card.dashboard-card,
+  [data-region="course-content"],
+  .card-deck .card {
+    background: var(--mc-glass-bg-card) !important;
+    background-color: var(--mc-glass-bg-card) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: var(--mc-radius) !important;
+    overflow: hidden !important;
+    backdrop-filter: blur(14px) saturate(140%) !important;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+  }
+
+  .dashboard-card:hover,
+  .card.dashboard-card:hover {
+    transform: translateY(-3px) !important;
+    background: rgba(18, 24, 36, 0.56) !important;
+    border-color: var(--mc-glass-border-strong) !important;
+  }
+
+  /* Force ALL inner strips inside course cards (title, star, progress, footer) transparent */
+  .dashboard-card *,
+  .card.dashboard-card *,
+  .course-info-container,
+  .course-info-container *,
+  .card-body.course-info-container,
+  .dashboard-card .card-body,
+  .dashboard-card .card-footer,
+  .dashboard-card .dashboard-card-footer,
+  .dashboard-card .list-group-item,
+  .dashboard-card div:not(.dashboard-card-img):not(.progress):not(.progress-bar) {
+    background-color: transparent !important;
+    
+  }
+
+  /* Re-apply subtle bottom divider for the shortcut bar & progress track */
+  .dashboard-card .card-img-top,
+  .dashboard-card .dashboard-card-img {
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    border-radius: var(--mc-radius) var(--mc-radius) 0 0 !important;
+  }
+
+  .dashboard-card .course-info-container,
+  .block_myoverview .dashboard-card .card-body {
+    padding: 0.75rem 0.9rem !important;
+    background: rgba(10, 14, 22, 0.36) !important;
+  }
+
+  .dashboard-card .coursename,
+  .dashboard-card a.aalink,
+  .dashboard-card .coursename span,
+  .dashboard-card .text-truncate {
+    color: #f8fafc !important;
+    font-weight: 600 !important;
+  }
+  .dashboard-card a.aalink:hover {
+    color: var(--mc-accent-soft) !important;
+  }
+
+  /* Star/favourite icon inside course cards */
+  .dashboard-card .favouriteicon,
+  .dashboard-card [data-region="is-favourite"] .icon,
+  .dashboard-card .fa-star,
+  .dashboard-card .fa-star-o {
+    color: #fbbf24 !important;
+    opacity: 0.85 !important;
+  }
+
+  /* Progress bar inside course cards */
+  .dashboard-card .progress,
+  .progress {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-radius: 999px !important;
+    height: 7px !important;
+    overflow: hidden !important;
+  }
+  .dashboard-card .progress-bar,
+  .progress-bar {
+    background: linear-gradient(90deg, #16a34a, #4ade80) !important;
+    border-radius: 999px !important;
+  }
+
+  /* Shortcut icon bar inside course cards */
+  .dashboard-card .card-footer,
+  .dashboard-card .dashboard-card-footer {
+    border-top: 1px solid var(--mc-glass-border) !important;
+    background: rgba(8, 12, 20, 0.32) !important;
+  }
+  .dashboard-card .card-footer a:hover,
+  .dashboard-card .dashboard-card-footer a:hover {
+    background: var(--mc-glass-bg-soft) !important;
+    border-radius: 8px !important;
+  }
+
+  /* Carousel pagination arrows */
+  .paging-bar-container .btn,
+  .block_myoverview .page-link,
+  [data-region="paging-control-container"] .btn {
+    background: var(--mc-glass-bg-soft) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    color: var(--mc-text) !important;
+    border-radius: 999px !important;
+  }
+  .block_myoverview .page-link:hover,
+  [data-region="paging-control-container"] .btn:hover {
+    background: var(--mc-glass-bg-hover) !important;
+    border-color: var(--mc-glass-border-strong) !important;
+  }
+
+  /* ---------- Course Page: OneTopic Tabs (FIX pale blue tabs!) ---------- */
+  .format-onetopic .tabs-wrapper,
+  .format-onetopic ul.nav-tabs,
+  .course-content ul.nav-tabs {
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    gap: 6px !important;
+    background: transparent !important;
+  }
+
+  .format-onetopic .nav-tabs .nav-link,
+  .format-onetopic .nav-tabs > li > a,
+  .course-content .nav-tabs .nav-link,
+  .tabs-wrapper .nav-tabs .nav-link,
+  .tab_content .nav-link {
+    background: rgba(14, 18, 28, 0.42) !important;
+    background-color: rgba(14, 18, 28, 0.42) !important;
+    background-image: none !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-bottom: none !important;
+    border-radius: 10px 10px 0 0 !important;
+    color: #cbd5e1 !important;
+    font-weight: 500 !important;
+    padding: 0.55rem 1rem !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+  }
+
+  .format-onetopic .nav-tabs .nav-link:hover,
+  .format-onetopic .nav-tabs > li > a:hover,
+  .course-content .nav-tabs .nav-link:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border-color: var(--mc-glass-border-strong) !important;
+  }
+
+  .format-onetopic .nav-tabs .nav-link.active,
+  .format-onetopic .nav-tabs > li.active > a,
+  .format-onetopic .nav-tabs > li > a.active,
+  .course-content .nav-tabs .nav-link.active {
+    background: rgba(34, 197, 94, 0.2) !important;
+    background-color: rgba(34, 197, 94, 0.2) !important;
+    border-color: rgba(74, 222, 128, 0.45) !important;
+    border-bottom: 3px solid var(--mc-accent) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+  }
+
+  /* Course sections & activities (clean single-layer glass, no double boxes) */
+  .course-section,
+  .section.main,
+  li.section.main {
+    background: var(--mc-glass-bg) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: var(--mc-radius) !important;
+    padding: 0.75rem 1rem !important;
+    backdrop-filter: blur(14px) saturate(135%) !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .activity-item,
+  .activity-wrapper {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 12px !important;
+    margin: 0.45rem 0 !important;
+    box-shadow: none !important;
+  }
+  .activity-item:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--mc-glass-border-strong) !important;
+  }
+
+  /* Completion button ("Pendiente de hacer v" / "Hecho") FIX dark text! */
+  .activity-information button,
+  .activity-information .btn,
+  .completion-dropdown .btn,
+  [data-action="toggle-manual-completion"],
+  [data-region="completion-info"] button,
+  [data-region="completion-info"] .btn {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #f8fafc !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+  }
+  .activity-information button:hover,
+  .activity-information .btn:hover,
+  .completion-dropdown .btn:hover,
+  [data-action="toggle-manual-completion"]:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+  }
+  .activity-information .btn-success,
+  [data-action="toggle-manual-completion"].btn-success,
+  [data-region="completion-info"] .badge-success {
+    background: rgba(22, 163, 74, 0.55) !important;
+    border-color: rgba(74, 222, 128, 0.6) !important;
+    color: #ffffff !important;
+  }
+  .activity-information button *,
+  [data-region="completion-info"] * {
+    color: #f8fafc !important;
+  }
+
+  /* ---------- Activity / Assignment Page (FIX white header & gray intro box!) ---------- */
+  .activity-header,
+  [data-region="activity-information"],
+  .activity-header .activity-information,
+  .activity-header .activity-dates,
+  .activity-header .activity-description,
+  .activity-description,
+  #intro,
+  .activity-header > div {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: var(--mc-glass-border) !important;
+    box-shadow: none !important;
+  }
+
+  .activity-header {
+    background: var(--mc-glass-bg-card) !important;
+    background-color: var(--mc-glass-bg-card) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: var(--mc-radius) !important;
+    padding: 1.15rem 1.35rem !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .activity-header .activity-information {
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    padding-bottom: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  /* Assignment completion status pill ("Por hacer: Hacer un envío") */
+  .completion-info .badge,
+  .automatic-completion-conditions .badge,
+  .badge-light,
+  .badge-secondary,
+  .badge.bg-light,
+  .badge.bg-secondary {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #f8fafc !important;
+    padding: 0.35rem 0.65rem !important;
+    font-weight: 500 !important;
+  }
+
+  /* Kill double-box around #intro text inside assignment */
+  #intro .box,
+  #intro.generalbox,
+  .activity-description .box,
+  .activity-description .generalbox {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  /* Assignment submission status table (remove empty giant header bar) */
+  .submissionstatustable {
+    margin-top: 0.75rem !important;
+  }
+  .submissionstatustable .box,
+  .submissionstatustable .generaltable,
+  .submissionstatustable .table-responsive {
+    background: var(--mc-glass-bg-card) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: var(--mc-radius) !important;
+    overflow: hidden !important;
+  }
+  .submissionstatustable h3,
+  .submissionstatustable > .box:empty,
+  .submissionstatustable .card-header:empty {
+    display: none !important;
+  }
+  .submissionstatustable table,
+  .submissionstatustable tr,
+  .submissionstatustable td,
+  .submissionstatustable th {
+    background: transparent !important;
+    border-color: var(--mc-glass-border) !important;
+  }
+  .submissionstatustable th {
+    color: #e2e8f0 !important;
+    font-weight: 600 !important;
+    width: 30% !important;
+  }
+
+  /* Activity navigation footer ("◄ RA7 - Scripts" | "Ir a..." | "RA4.1 ►") */
+  .activity-navigation {
+    margin-top: 1.25rem !important;
+    padding: 0.5rem 0 !important;
+    background: transparent !important;
+    border-top: 1px solid var(--mc-glass-border) !important;
+  }
+  #jump-to-activity,
+  .activity-navigation select {
+    max-width: 340px !important;
+    margin: 0 auto !important;
+    background: var(--mc-glass-bg-card) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    color: var(--mc-text) !important;
+    border-radius: var(--mc-radius-sm) !important;
+  }
+
+  /* ---------- Right & Left Drawers ("Mis libros", "Mis cursos", etc.) ---------- */
+  .drawer,
+  .drawer-right,
+  .drawer-left,
+  #theme_boost-drawers-blocks,
+  #theme_boost-drawers-courseindex {
+    background: rgba(10, 14, 22, 0.36) !important;
+    background-color: rgba(10, 14, 22, 0.36) !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    border-color: var(--mc-glass-border) !important;
+  }
+
+  .drawer .block {
+    background: var(--mc-glass-bg-soft) !important;
+    box-shadow: none !important;
+    border-radius: var(--mc-radius) !important;
+  }
+
+  .drawer-toggles .drawer-toggler .btn {
+    background: var(--mc-glass-bg-strong) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    color: var(--mc-text) !important;
+    border-radius: 10px !important;
+    backdrop-filter: blur(12px) !important;
+  }
+
+  /* ---------- Buttons, Inputs, Selects ---------- */
+  .btn-primary,
+  .btn.btn-primary {
+    background: rgba(22, 163, 74, 0.82) !important;
+    border: 1px solid rgba(74, 222, 128, 0.5) !important;
+    color: #ffffff !important;
+    border-radius: var(--mc-radius-sm) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus {
+    background: rgba(22, 163, 74, 0.96) !important;
+    border-color: rgba(134, 239, 172, 0.7) !important;
+  }
+
+  .btn-secondary,
+  .btn-outline-secondary,
+  .btn-light,
+  .btn.btn-icon,
+  input[type="submit"],
+  button.btn-default,
+  a.btn-secondary,
+  .block_mybooks button,
+  .block_mybooks input[type="button"],
+  .block input[type="submit"],
+  .block input[type="button"] {
+    background: var(--mc-glass-bg-soft) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    color: var(--mc-text) !important;
+    border-radius: 8px !important;
+  }
+  .btn-secondary:hover,
+  .btn-outline-secondary:hover,
+  .btn-light:hover,
+  .btn.btn-icon:hover {
+    background: var(--mc-glass-bg-hover) !important;
+    border-color: var(--mc-glass-border-strong) !important;
+    color: #ffffff !important;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  input[type="password"],
+  input[type="email"],
+  input[type="url"],
+  input[type="number"],
+  select,
+  textarea,
+  .form-control,
+  .custom-select {
+    background: rgba(10, 14, 22, 0.45) !important;
+    color: var(--mc-text) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: 8px !important;
+  }
+  select option {
+    background: #141923 !important;
+    color: var(--mc-text) !important;
+  }
+
+  /* Edit mode switch */
+  .custom-control-label::before {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    border-color: var(--mc-glass-border-strong) !important;
+  }
+  .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: var(--mc-accent) !important;
+    border-color: var(--mc-accent-soft) !important;
+  }
+
+  /* ---------- Dropdowns, Popovers, Modals, Tables ---------- */
+  .dropdown-menu,
+  .popover,
+  .popover-region-container,
+  .modal-content,
+  .moodle-dialogue-wrap .moodle-dialogue-bd,
+  .yui3-widget-stdmod {
+    background: rgba(12, 16, 26, 0.85) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: var(--mc-radius) !important;
+    backdrop-filter: blur(22px) saturate(150%) !important;
+    color: var(--mc-text) !important;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42) !important;
+  }
+  .dropdown-item {
+    color: var(--mc-text) !important;
+    border-radius: 8px !important;
+  }
+  .dropdown-item:hover,
+  .dropdown-item:focus,
+  .dropdown-item.active {
+    background: var(--mc-glass-bg-hover) !important;
+    color: #ffffff !important;
+  }
+
+  .dropdown-divider,
+  hr,
+  .border,
+  .border-top,
+  .border-bottom,
+  .border-left,
+  .border-right {
+    border-color: var(--mc-glass-border) !important;
+  }
+
+  table,
+  .table,
+  .generaltable {
+    background: var(--mc-glass-bg) !important;
+    color: var(--mc-text) !important;
+    border-color: var(--mc-glass-border) !important;
+  }
+  .table thead th,
+  .generaltable thead th {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    border-color: var(--mc-glass-border) !important;
+  }
+  .table td,
+  .table th,
+  .generaltable td,
+  .generaltable th {
+    border-color: var(--mc-glass-border) !important;
+    background: transparent !important;
+  }
+  .table-striped tbody tr:nth-of-type(odd),
+  .generaltable tbody tr:nth-of-type(odd) {
+    background: rgba(255, 255, 255, 0.03) !important;
+  }
+  .table-hover tbody tr:hover,
+  .generaltable tbody tr:hover {
+    background: var(--mc-glass-bg-soft) !important;
+  }
+
+  /* Alerts */
+  .alert {
+    background: var(--mc-glass-bg-card) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: var(--mc-radius-sm) !important;
+    backdrop-filter: blur(12px) !important;
+    color: var(--mc-text) !important;
+  }
+
+  /* User initials badge (e.g. "RC") */
+  .userinitials {
+    background: rgba(34, 197, 94, 0.3) !important;
+    border: 1px solid rgba(74, 222, 128, 0.5) !important;
+    color: #ffffff !important;
+  }
+
+  /* Breadcrumbs */
+  .breadcrumb {
+    background: transparent !important;
+    padding-left: 0 !important;
+  }
+  .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--mc-text-dim) !important;
+  }
+
+  /* ---------- Calendar ---------- */
+  .maincalendar .calendarmonth td {
+    border-color: var(--mc-glass-border) !important;
+    background: rgba(14, 18, 26, 0.24) !important;
+  }
+  .maincalendar .calendarmonth td.today {
+    background: rgba(34, 197, 94, 0.16) !important;
+    border-color: rgba(74, 222, 128, 0.5) !important;
+  }
+
+  /* ---------- Footer (EU / Junta de Andalucía logos stay white & clear) ---------- */
+  #page-footer,
+  footer#page-footer,
+  footer.bg-dark,
+  .footer-content-popover,
+  .footer-dark,
+  .footer-dark-inner,
+  .footer-section {
+    background: rgba(10, 18, 36, 0.42) !important;
+    background-color: rgba(10, 18, 36, 0.42) !important;
+    border-top: 1px solid var(--mc-glass-border) !important;
+    backdrop-filter: blur(18px) saturate(140%) !important;
+    color: var(--mc-text-muted) !important;
+  }
+
+  .btn-footer-popover,
+  #page-footer .btn-icon {
+    background: var(--mc-glass-bg-strong) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    color: var(--mc-text) !important;
+    backdrop-filter: blur(12px) !important;
+  }
+
+  /* ---------- v2.1 Visual Polish (verified in Zen) ---------- */
+
+  /* 1. Brand logo: clean light glass badge so black "moodle centros" text is sharp */
+  .navbar-brand {
+    background: rgba(248, 250, 252, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 10px !important;
+    padding: 3px 10px !important;
+    margin-right: 12px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+  }
+  .navbar-brand img,
+  .logo img {
+    filter: none !important;
+    display: block !important;
+  }
+
+  /* 2. Secondary navigation ("Curso / Participantes / Calificaciones"): clean underline, no chunky boxes */
+  .secondary-navigation,
+  .secondary-navigation .navigation,
+  .secondary-navigation .moremenu,
+  .secondary-navigation ul,
+  .secondary-navigation li,
+  .secondary-navigation .nav-tabs {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .secondary-navigation .nav-link {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    color: #cbd5e1 !important;
+    padding: 0.5rem 0.9rem !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+  }
+  .secondary-navigation .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px 8px 0 0 !important;
+  }
+  .secondary-navigation .nav-link.active {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid var(--mc-accent) !important;
+    background: transparent !important;
+  }
+
+  /* 3. Assignment / activity header: single sleek glass card, ZERO nested dark boxes */
+  .activity-header .activity-description,
+  .activity-header .activity-description *,
+  .activity-header #intro,
+  .activity-header #intro *,
+  .activity-header .box,
+  .activity-header .generalbox,
+  .activity-header .no-overflow,
+  .activity-header .py-3,
+  .activity-header [data-region="activity-dates"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .activity-header #intro,
+  .activity-header .activity-description {
+    padding: 0.25rem 0 0 0 !important;
+    margin: 0 !important;
+  }
+  .activity-header .activity-information {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 0 0.85rem 0 !important;
+    margin: 0 0 0.95rem 0 !important;
+  }
+  .activity-header hr {
+    display: none !important;
+  }
+  .activity-header .badge,
+  .activity-header [data-region="completion-info"] .badge {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #f8fafc !important;
+  }
+  .activity-header .badge a,
+  .activity-header a {
+    color: var(--mc-link) !important;
+  }
+
+  /* 4. Remove empty rounded spacer boxes on assignment page */
+  .activity-information:empty,
+  .submissionstatustable > .box:first-child:empty,
+  [role="main"] > .box:empty,
+  .activity-navigation:empty {
+    display: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+
+  /* 5. Course cards extra safety against white inner containers in Moodle Centros */
+  .block_myoverview .card.dashboard-card .card-body,
+  .block_myoverview .card.dashboard-card .course-info-container,
+  .block_myoverview .dashboard-card-deck .card .card-body {
+    background: rgba(10, 14, 22, 0.34) !important;
+    background-color: rgba(10, 14, 22, 0.34) !important;
+    border-top: none !important;
+  }
+  .block_myoverview .card.dashboard-card .card-body *,
+  .block_myoverview .card.dashboard-card .course-info-container * {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+  .block_myoverview .card.dashboard-card .progress {
+    background: rgba(255, 255, 255, 0.16) !important;
+  }
+  .block_myoverview .card.dashboard-card .progress-bar {
+    background: linear-gradient(90deg, #16a34a, #4ade80) !important;
+  }
+
+  /* 6. Slightly clearer overall glass feel so Zen Acrylic shines through */
+  .card,
+  .block,
+  .block_myoverview,
+  .block_myoverview > .card,
+  .course-section,
+  .section.main,
+  .activity-header,
+  .submissionstatustable .generaltable {
+    background: rgba(12, 16, 24, 0.28) !important;
+    background-color: rgba(12, 16, 24, 0.28) !important;
+  }
+  /* Fix nested .block inside .drawer so it stays crisp and subtle */
+  .drawer .block {
+    background: rgba(255, 255, 255, 0.05) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+  }
+
+  /* ---------- v2.2 Final Surgical Fixes (verified in Zen) ---------- */
+
+  /* 1. Brand logo pill using :has(img) so it always matches Moodle Centros logo */
+  nav.navbar a:has(> img:not(.icon):not(.userpicture)),
+  header.navbar a:has(> img:not(.icon):not(.userpicture)),
+  .navbar-brand:has(img),
+  .navbar .logo,
+  #header-logo,
+  .site-logo {
+    background: rgba(248, 250, 252, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    border-radius: 10px !important;
+    padding: 3px 10px !important;
+    margin-right: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+  }
+  nav.navbar a:has(> img:not(.icon):not(.userpicture)) img,
+  .navbar-brand img {
+    filter: none !important;
+  }
+
+  /* 2. Remove boxy cards behind "Curso / Participantes / Calificaciones" (and sub-nav tabs) */
+  #page-wrapper .secondary-navigation,
+  #page-wrapper .secondary-navigation *,
+  #page-wrapper nav.moremenu:not(.primary-navigation .moremenu),
+  .secondary-navigation .nav-tabs,
+  .secondary-navigation .nav-item,
+  .secondary-navigation .nav-link,
+  .header-maxwidth .secondary-navigation,
+  nav[aria-label*="Secundaria"],
+  nav[aria-label*="Secondary"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border-radius: 0 !important;
+  }
+  #page-wrapper .secondary-navigation .nav-link,
+  .header-maxwidth .secondary-navigation .nav-link,
+  div.secondary-navigation ul li a.nav-link {
+    border-bottom: 2px solid transparent !important;
+    color: #cbd5e1 !important;
+    padding: 0.55rem 0.95rem !important;
+    margin: 0 !important;
+    font-weight: 500 !important;
+  }
+  #page-wrapper .secondary-navigation .nav-link:hover,
+  div.secondary-navigation ul li a.nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px 8px 0 0 !important;
+  }
+  #page-wrapper .secondary-navigation .nav-link.active,
+  div.secondary-navigation ul li a.nav-link.active {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid var(--mc-accent) !important;
+  }
+
+  /* 3. Soften horizontal rule / divider inside activity-header */
+  .activity-header .activity-information,
+  .activity-header .activity-information *,
+  .activity-header .border-bottom {
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+  /* Keep pill border around "Por hacer: Hacer un envío" crisp */
+  .activity-header [data-region="completion-info"] .badge,
+  .activity-header .badge {
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  }
+  .activity-header .activity-information::after,
+  .activity-header .activity-information::before {
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+  }
+
+  /* 4. Top-bar "Área personal / Mis cursos / Calendario" clean underline & transparent */
+  .primary-navigation .nav-link,
+  .primary-navigation .moremenu,
+  .primary-navigation .nav-tabs,
+  .primary-navigation .nav-item {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  /* Keep top bar itself translucent glass */
+  nav.navbar.fixed-top,
+  nav.navbar.navbar-expand {
+    background: rgba(10, 14, 22, 0.44) !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+  }
+
+  /* 5. Moodle Centros: target sticky nav wrapper below top bar (if it's a nav outside .fixed-top) */
+  #page .navbar,
+  #topofscroll .navbar,
+  .moremenu .nav-tabs,
+  .moremenu .nav-item,
+  nav[role="navigation"]:not(.fixed-top) {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* ---------- v2.3 Area Personal Fixes (verified in Zen) ---------- */
+
+  /* 1. RESTORE course cover images (never clear background-image on card image divs!) */
+  .dashboard-card .card-img,
+  .dashboard-card .card-img-top,
+  .dashboard-card .dashboard-card-img,
+  .dashboard-card [style*="background-image"] {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* 2. Fix "Vista de cursos" alignment & breathing room inside outer card */
+  section.block_myoverview,
+  div.block_myoverview,
+  .block_myoverview.card {
+    background: rgba(12, 16, 24, 0.28) !important;
+    background-color: rgba(12, 16, 24, 0.28) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: var(--mc-radius) !important;
+    padding: 0 !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    overflow: visible !important;
+  }
+  .block_myoverview > .card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .block_myoverview > .card-body,
+  .block_myoverview > .card > .card-body {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 1.5rem 1.75rem !important;
+    margin: 0 !important;
+  }
+  .block_myoverview .card-title,
+  .block_myoverview h5.card-title,
+  .block_myoverview > .card-body > h5,
+  .block_myoverview > .card-body > h3 {
+    margin: 0 0 1rem 0 !important;
+    padding: 0 !important;
+    font-size: 1.2rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+  }
+  /* Align course cards & filter bar flush with "Vista de cursos" title */
+  .block_myoverview [data-region="filter"],
+  .block_myoverview [data-region="courses-view"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .block_myoverview .card-title {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  /* 3. Small breathing room between "Gestionar" and "Añadir" buttons in Mis libros */
+  .block_mybooks button,
+  .block_mybooks input[type="button"],
+  .block_mybooks a.btn {
+    margin: 0.35rem 0.35rem 0 0 !important;
+    padding: 0.25rem 0.65rem !important;
+  }
+
+  /* 4. Fix carousel arrows (← / →) contrast below course cards */
+  .block_myoverview .paging-bar-container .btn,
+  .block_myoverview [data-region="paging-control-container"] .btn,
+  .block_myoverview .carousel-control-prev,
+  .block_myoverview .carousel-control-next,
+  #region-main a[class*="arrow"],
+  #region-main button[class*="arrow"] {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #f8fafc !important;
+  }
+
+  /* 5. Course card image area slight rounded top + crisp title alignment */
+  .dashboard-card .card-img,
+  .dashboard-card .card-img-top,
+  .dashboard-card .dashboard-card-img {
+    border-radius: var(--mc-radius) var(--mc-radius) 0 0 !important;
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+  }
+  .dashboard-card .course-info-container,
+  .block_myoverview .dashboard-card .card-body {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  /* ---------- v2.4 Vista de cursos exact alignment ---------- */
+  #region-main section.block_myoverview,
+  #region-main .block_myoverview.card {
+    padding: 1.5rem 1.75rem 1.5rem 1.75rem !important;
+  }
+  #region-main .block_myoverview .card-title,
+  #region-main .block_myoverview h5.card-title,
+  #region-main .block_myoverview > h5,
+  #region-main .block_myoverview > .card-body > h5 {
+    position: static !important;
+    margin: 0 0 1rem 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+  #region-main .block_myoverview > .card-body,
+  #region-main .block_myoverview > .card > .card-body {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #region-main .block_myoverview [data-region="filter"],
+  #region-main .block_myoverview .card-text.content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #region-main .block_myoverview [data-region="courses-view"] {
+    margin-top: 1rem !important;
+  }
+
+  /* ---------- v2.5 Universal Content Block Padding ("Vista de cursos" custom Moodle Centros block) ---------- */
+  #block-region-content section.block,
+  #block-region-content .block.card,
+  #region-main .block.card,
+  #region-main section.block {
+    padding: 1.4rem 1.75rem !important;
+    overflow: visible !important;
+  }
+  /* Target the heading ("Vista de cursos") cleanly inside any main content block */
+  #block-region-content section.block .card-title,
+  #block-region-content section.block > .card-body > h5,
+  #block-region-content section.block > h5,
+  #block-region-content section.block > .card-body > h3,
+  #region-main section.block .card-title,
+  #region-main section.block .header h2 {
+    margin: 0 0 1rem 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    transform: none !important;
+    font-size: 1.2rem !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+  }
+  /* Prevent the inner rounded border from sitting behind "Vista de cursos" */
+  #block-region-content section.block > .card,
+  #block-region-content section.block > .card-body,
+  #region-main section.block > .card,
+  #region-main section.block > .card-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  /* If "Vista de cursos" is a sibling right ABOVE a .card, give it clean bottom spacing & normal position */
+  #block-region-content h1, #block-region-content h2, #block-region-content h3,
+  #block-region-content h4, #block-region-content h5 {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+  }
+  /* Restore inner padding inside course cards themselves */
+  .dashboard-card .card-body,
+  .dashboard-card .course-info-container {
+    padding: 0.75rem 0.9rem !important;
+  }
+}

@@ -1,0 +1,13 @@
+/* Nebula */
+@import url("nebula/chrome.css");
+
+/* Compatibility override for Transparent Zen + Windows 11 Acrylic */
+:root {
+  --zen-main-browser-background: transparent !important;
+  --zen-themed-toolbar-bg-transparent: transparent !important;
+}
+
+#zen-browser-background {
+  background: transparent !important;
+  contain: none !important;
+}

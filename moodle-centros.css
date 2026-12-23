@@ -1130,7 +1130,6 @@
   #region-main .block_myoverview h5.card-title,
   #region-main .block_myoverview > h5,
   #region-main .block_myoverview > .card-body > h5 {
-    position: static !important;
     margin: 0 0 1rem 0 !important;
     padding: 0 !important;
     transform: none !important;
@@ -1166,7 +1165,6 @@
   #region-main section.block .header h2 {
     margin: 0 0 1rem 0 !important;
     padding: 0 !important;
-    position: static !important;
     transform: none !important;
     font-size: 1.2rem !important;
     font-weight: 600 !important;
@@ -1187,7 +1185,6 @@
   /* If "Vista de cursos" is a sibling right ABOVE a .card, give it clean bottom spacing & normal position */
   #block-region-content h1, #block-region-content h2, #block-region-content h3,
   #block-region-content h4, #block-region-content h5 {
-    position: static !important;
     top: auto !important;
     left: auto !important;
     transform: none !important;
@@ -1197,4 +1194,373 @@
   .dashboard-card .course-info-container {
     padding: 0.75rem 0.9rem !important;
   }
+
+  /* ---------- v2.6 Full-Site Visual Audit Fixes ---------- */
+
+  /* 1. Inputs & search placeholders readable on dark glass (Mis cursos, etc.) */
+  input::placeholder,
+  textarea::placeholder,
+  .form-control::placeholder {
+    color: rgba(203, 213, 225, 0.72) !important;
+    opacity: 1 !important;
+  }
+
+  /* 2. Participantes: A-Z initialbar buttons (FIX solid bright white squares!) */
+  .initialbar .page-link,
+  .initialbar .letter,
+  .initialbar .page-item .page-link,
+  .initialbar a.page-link,
+  .initialbar li.page-item > a,
+  .initialbar li.page-item > span {
+    background: rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    color: #e2e8f0 !important;
+    border-radius: 6px !important;
+    margin: 0 2px !important;
+  }
+  .initialbar .page-item .page-link:hover,
+  .initialbar li.page-item > a:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    border-color: var(--mc-glass-border-strong) !important;
+  }
+  .initialbar .page-item.active .page-link,
+  .initialbar .page-item.active > a,
+  .initialbar .page-item.active > span {
+    background: rgba(34, 197, 94, 0.35) !important;
+    background-color: rgba(34, 197, 94, 0.35) !important;
+    border-color: rgba(74, 222, 128, 0.6) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+  }
+
+  /* 3. Participantes: white circle "X" remove-filter button */
+  [data-region="filter"] .close,
+  [data-region="filter"] .btn-close,
+  [data-region="filter"] [data-filteraction="remove"],
+  .filter-group .close,
+  .filter-group button[aria-label*="Eliminar"],
+  .filter-group button[aria-label*="Remove"],
+  .filter-group .btn.btn-icon,
+  [data-filterregion="filtermatch"] ~ .btn,
+  .core_user-participants .close,
+  button.close {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #f8fafc !important;
+    border-radius: 999px !important;
+    opacity: 0.9 !important;
+    text-shadow: none !important;
+  }
+  [data-region="filter"] [data-filteraction="remove"] i,
+  .filter-group .btn.btn-icon i,
+  button.close span {
+    color: #f8fafc !important;
+  }
+  button.close:hover,
+  [data-filteraction="remove"]:hover {
+    background: rgba(239, 68, 68, 0.35) !important;
+    border-color: rgba(248, 113, 113, 0.6) !important;
+    color: #ffffff !important;
+  }
+
+  /* 4. Teacher-styled pastel HTML tables in sidebars (e.g. "Sesiones de Evaluación") */
+  .block table td[bgcolor],
+  .block table th[bgcolor],
+  .block table td[style*="background"],
+  .block table th[style*="background"],
+  .drawer table td[bgcolor],
+  .drawer table th[bgcolor],
+  .drawer table td[style*="background"],
+  .drawer table th[style*="background"] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #f8fafc !important;
+    border-color: var(--mc-glass-border) !important;
+  }
+  .block table th[bgcolor],
+  .block table th[style*="background"],
+  .drawer table th[bgcolor],
+  .drawer table th[style*="background"] {
+    background: rgba(56, 189, 248, 0.24) !important;
+    background-color: rgba(56, 189, 248, 0.24) !important;
+    color: #ffffff !important;
+  }
+
+  /* 5. Calendario: "Clave de eventos" pastel buttons -> crisp dark glass with colored dot */
+  .calendar_filters li a,
+  .calendar_filters .calendar_event_site,
+  .calendar_filters .calendar_event_category,
+  .calendar_filters .calendar_event_course,
+  .calendar_filters .calendar_event_group,
+  .calendar_filters .calendar_event_user,
+  .calendar_filters .calendar_event_other,
+  [data-block="calendar_month"] .calendar_filters a,
+  .block_calendar_month .event {
+    background: rgba(255, 255, 255, 0.07) !important;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: 8px !important;
+    color: #f1f5f9 !important;
+    padding: 4px 8px !important;
+    margin: 3px 0 !important;
+  }
+  .calendar_filters .calendar_event_site { border-left: 3px solid #4ade80 !important; }
+  .calendar_filters .calendar_event_category { border-left: 3px solid #c084fc !important; }
+  .calendar_filters .calendar_event_course { border-left: 3px solid #fb923c !important; }
+  .calendar_filters .calendar_event_group { border-left: 3px solid #facc15 !important; }
+  .calendar_filters .calendar_event_user { border-left: 3px solid #60a5fa !important; }
+  .calendar_filters .calendar_event_other { border-left: 3px solid #94a3b8 !important; }
+  .calendar_filters .calendar_event_site *,
+  .calendar_filters .calendar_event_category *,
+  .calendar_filters .calendar_event_course *,
+  .calendar_filters .calendar_event_group *,
+  .calendar_filters .calendar_event_user *,
+  .calendar_filters .calendar_event_other * {
+    color: #f1f5f9 !important;
+    background: transparent !important;
+  }
+  /* Calendar grid borders: clean solid thin glass lines (no harsh dotted white!) */
+  .maincalendar .calendarmonth,
+  .maincalendar .calendarmonth th,
+  .maincalendar .calendarmonth td {
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: var(--mc-glass-border) !important;
+  }
+  /* Calendar prev/next month controls: compact pill buttons instead of wide bars */
+  .maincalendar .calendar-controls .arrow_link,
+  .maincalendar .calendar-controls a.arrow_link {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: fit-content !important;
+    padding: 0.35rem 0.9rem !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    color: #f8fafc !important;
+    text-decoration: none !important;
+  }
+  .maincalendar .calendar-controls .arrow_link:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+  }
+
+  /* 6. Notificaciones: soften harsh white outer/inner borders */
+  .notification-area,
+  .notification-area *,
+  .notification-area .control-area,
+  .notification-area .content-area {
+    border-color: var(--mc-glass-border) !important;
+  }
+  .notification-area {
+    background: var(--mc-glass-bg) !important;
+    border-radius: var(--mc-radius) !important;
+    overflow: hidden !important;
+    backdrop-filter: blur(14px) !important;
+  }
+
+  /* 7. Actividades tab underline: remove duplicate offset green line */
+  .secondary-navigation .moremenu .nav-tabs .nav-link.active,
+  .secondary-navigation .nav-link.active {
+    border-bottom: 2px solid var(--mc-accent) !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    margin-bottom: 0 !important;
+  }
+  .secondary-navigation .moremenu .nav-tabs {
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+  }
+
+  /* 8. Course cards carousel clipping + soften Avisos/Foro divider line */
+  [data-region="courses-view"],
+  .carousel-inner,
+  .slick-list,
+  .owl-stage-outer,
+  .splide__track,
+  #block-region-content .carousel,
+  #block-region-content .paged-content-page-container {
+    overflow: hidden !important;
+  }
+  .course-content li.activity,
+  .course-section .activity-item,
+  .section.main .activity,
+  .course-section hr,
+  .course-section .border-bottom,
+  .course-section .border-top {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* 9. Subtle polish: "Mis libros" buttons spacing + carousel arrows brighter */
+  .block_mybooks .btn,
+  .block_mybooks button,
+  .block_mybooks input[type="button"],
+  .block_mybooks a[href] {
+    margin-right: 0.45rem !important;
+  }
+  .carousel-control-prev,
+  .carousel-control-next,
+  .block_myoverview [data-region="paging-control-container"] .btn,
+  #block-region-content .page-link {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #f8fafc !important;
+  }
+
+  /* ---------- v2.7 Final Micro-Polish (verified across full audit) ---------- */
+
+  /* 1. Calendario "Clave de eventos": clean full-width flex pills (no broken 2-line wrap!) */
+  .calendar_filters ul {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin: 0 !important;
+  }
+  .calendar_filters li {
+    margin: 5px 0 !important;
+  }
+  .calendar_filters li a,
+  [data-block="calendar_month"] .calendar_filters a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 6px 10px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 2. Actividades / secondary-nav green underline: zero overlap with breadcrumbs */
+  .secondary-navigation .moremenu .nav-tabs .nav-link,
+  .secondary-navigation .nav-link {
+    padding-bottom: 0.55rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* 3. Balanced padding on "Mis cursos" grid card */
+  .page-mycourses #block-region-content section.block,
+  #page-my-index #block-region-content section.block,
+  #page-my-courses #block-region-content section.block {
+    padding: 1.4rem 1.75rem !important;
+    box-sizing: border-box !important;
+  }
+  .page-mycourses .dashboard-card-deck,
+  #page-my-courses .card-grid {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* ---------- v2.8 Edit Mode ("+ Añadir un bloque") & Secondary-Nav Overlap Fix ---------- */
+
+  /* 1. "+ Añadir un bloque" (Edit mode) -> sleek dashed dark glass button */
+  .add_block,
+  a.add_block,
+  button.add_block,
+  [data-block-action="add"],
+  .block-add,
+  .block-add-button,
+  .addblock-button,
+  .region_main_settings_menu_proxy ~ .add_block,
+  .btn.btn-link.block-add,
+  #block-region-content .add_block,
+  #block-region-side-pre .add_block,
+  aside .add_block,
+  .btn-add-block,
+  [data-region="add-block"] button,
+  [data-region="add-block"] a {
+    background: rgba(255, 255, 255, 0.06) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border: 1px dashed rgba(125, 211, 252, 0.45) !important;
+    border-radius: var(--mc-radius-sm) !important;
+    color: #7dd3fc !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  .add_block:hover,
+  a.add_block:hover,
+  .block-add:hover,
+  [data-region="add-block"] button:hover,
+  [data-region="add-block"] a:hover {
+    background: rgba(125, 211, 252, 0.14) !important;
+    background-color: rgba(125, 211, 252, 0.14) !important;
+    border-color: rgba(125, 211, 252, 0.75) !important;
+    color: #ffffff !important;
+  }
+
+  /* 2. Leave secondary-navigation positioning to Moodle Boost so it stays below fixed navbar */
+  .secondary-navigation .moremenu .nav-tabs {
+    border-bottom: none !important;
+  }
+  .secondary-navigation .nav-link.active {
+    border-bottom: 2px solid var(--mc-accent) !important;
+    padding-bottom: 6px !important;
+  }
+  #page-header,
+  .page-context-header,
+  #page-navbar,
+  nav[aria-label="Ruta de navegación"],
+  nav[aria-label="Breadcrumb"] {
+    margin-top: 6px !important;
+    padding-top: 4px !important;
+    clear: both !important;
+  }
+
+  /* 3. Clean border radius around "Mis cursos" outer card on wide screens */
+  #block-region-content .card-deck,
+  .dashboard-card-deck {
+    gap: 1rem !important;
+  }
+
+  /* ---------- v2.9 "+ Añadir un bloque" universal selector (Moodle 4.x Edit Mode) ---------- */
+  a[href*="addblock"],
+  a[href*="bui_addblock"],
+  button[data-key="addblock"],
+  [data-addblock],
+  .add-block,
+  .block-add,
+  .btn.block-add,
+  .block_add_button,
+  .addblock {
+    background: rgba(255, 255, 255, 0.06) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border: 1px dashed rgba(125, 211, 252, 0.45) !important;
+    border-radius: var(--mc-radius-sm) !important;
+    color: #7dd3fc !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  a[href*="addblock"]:hover,
+  a[href*="bui_addblock"]:hover,
+  button[data-key="addblock"]:hover,
+  [data-addblock]:hover,
+  .add-block:hover,
+  .addblock:hover {
+    background: rgba(125, 211, 252, 0.14) !important;
+    border-color: rgba(125, 211, 252, 0.78) !important;
+    color: #ffffff !important;
+  }
+  /* Also target the white rounded wrapper around "+ Añadir un bloque" if it's a button inside a white div */
+  .main-inner div:has(> button[data-key="addblock"]),
+  .main-inner div:has(> a[href*="addblock"]),
+  .drawercontent div:has(> button[data-key="addblock"]),
+  .drawercontent div:has(> a[href*="addblock"]),
+  button.add_block_button,
+  .btn.btn-light.btn-block,
+  .block_fake {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  /* Explicit light text inside white-turned-dashed add-block buttons */
+  button[data-key="addblock"] *,
+  a[href*="addblock"] *,
+  .addblock * {
+    color: #7dd3fc !important;
+  }
+
+  
 }

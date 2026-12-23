@@ -1,0 +1,69 @@
+/* Nebula config - manual install defaults (high transparency) */
+:root {
+  --var-nebula-glass-blur: 20px;
+  --var-nebula-glass-saturation: 150%;
+  --var-nebula-color-glass-light: rgba(255, 255, 255, 0.18);
+  --var-nebula-color-glass-dark: rgba(0, 0, 0, 0.18);
+  --var-nebula-ui-tint-light: rgba(255, 255, 255, 0.08);
+  --var-nebula-ui-tint-dark: rgba(0, 0, 0, 0.08);
+  --var-nebula-website-tint-light: rgba(255, 255, 255, 0);
+  --var-nebula-website-tint-dark: rgba(0, 0, 0, 0);
+  --var-nebula-tabs-minimum-light: rgba(255, 255, 255, 0.06);
+  --var-nebula-tabs-minimum-dark: rgba(0, 0, 0, 0.06);
+  --var-nebula-tabs-default-light: rgba(255, 255, 255, 0.12);
+  --var-nebula-tabs-default-dark: rgba(0, 0, 0, 0.12);
+  --var-nebula-tabs-hover-light: rgba(255, 255, 255, 0.2);
+  --var-nebula-tabs-hover-dark: rgba(0, 0, 0, 0.2);
+  --var-nebula-tabs-selected-light: rgba(255, 255, 255, 0.28);
+  --var-nebula-tabs-selected-dark: rgba(0, 0, 0, 0.28);
+  --var-nebula-color-shadow-light: rgba(255, 255, 255, 0.05);
+  --var-nebula-color-shadow-dark: rgba(0, 0, 0, 0.3);
+  --var-nebula-border-radius: 13px;
+  --var-nebula-essentials-width: 60px;
+  --var-nebula-workspace-grayscale: 100%;
+
+  /* ✨ Glass & Blur */
+  --nebula-glass: blur(var(--var-nebula-glass-blur))
+    saturate(var(--var-nebula-glass-saturation)) !important;
+  --nebula-color-glass: light-dark(
+    var(--var-nebula-color-glass-light),
+    var(--var-nebula-color-glass-dark)
+  ) !important;
+
+  /* 🖼️ Layout */
+  --nebula-border-radius: var(--var-nebula-border-radius) !important;
+  --nebula-essentials-width: var(--var-nebula-essentials-width) !important;
+  --nebula-workspace-grayscale: var(--var-nebula-workspace-grayscale) !important;
+
+  /* 🎨 UI & Website Tint */
+  --nebula-ui-tint: light-dark(
+    var(--var-nebula-ui-tint-light),
+    var(--var-nebula-ui-tint-dark)
+  ) !important;
+  --nebula-website-tint: light-dark(
+    var(--var-nebula-website-tint-light),
+    var(--var-nebula-website-tint-dark)
+  ) !important;
+
+  /* 🔮 Colors */
+  --nebula-color-min: light-dark(
+    var(--var-nebula-tabs-minimum-light),
+    var(--var-nebula-tabs-minimum-dark)
+  ) !important;
+  --nebula-color: light-dark(
+    var(--var-nebula-tabs-default-light),
+    var(--var-nebula-tabs-default-dark)
+  ) !important;
+  --nebula-color-hover: light-dark(
+    var(--var-nebula-tabs-hover-light),
+    var(--var-nebula-tabs-hover-dark)
+  ) !important;
+  --nebula-color-selected: light-dark(
+    var(--var-nebula-tabs-selected-light),
+    var(--var-nebula-tabs-selected-dark)
+  ) !important;
+  --nebula-color-shadow: light-dark(
+    var(--var-nebula-color-shadow-light),
+    var(--var-nebula-color-shadow-dark)
+  ) !important;
+}

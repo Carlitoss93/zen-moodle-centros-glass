@@ -4,7 +4,7 @@ Paquete listo para usar con el tema oscuro de cristal translúcido para **Moodle
 
 ## Archivos incluidos
 
-- `moodle-centros.css` — Tema oscuro de cristal translúcido para `educacionadistancia.juntadeandalucia.es` (Área personal con portadas de cursos, `Vista de cursos` alineado, pestañas `format-onetopic`, actividades/tareas sin recuadros dobles, logo `moodle centros` nítido, iconos superiores claros y footer EU/Junta legible).
+- `moodle-centros.css` — Tema oscuro de cristal translúcido para `educacionadistancia.juntadeandalucia.es` y el login **Acceso Único Educación (CAS)** en `edea.juntadeandalucia.es` (Área personal con portadas de cursos, `Vista de cursos` alineado, pestañas `format-onetopic`, actividades/tareas sin recuadros dobles, logo `moodle centros` nítido, iconos superiores claros y footer EU/Junta legible).
 - `nebula-config.css` — Configuración de `Zen-Nebula` con las 21 variables `--var-nebula-*` definidas (necesario si se instala sin *Sine*), ajustada a **alta transparencia** (`blur 20px`, `saturate 150%`, `ui-tint 0.08`, `website-tint 0`).
 - `userChrome.css` — Importa `nebula/chrome.css` + compatibilidad con `Transparent Zen` y *Acrylic* de Windows 11.
 - `userContent.css` — Importa `nebula/content.css` + `moodle-centros.css`.

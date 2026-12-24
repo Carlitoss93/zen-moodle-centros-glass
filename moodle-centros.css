@@ -1835,6 +1835,495 @@
     object-fit: contain !important;
     margin: 0 !important;
   }
+
+  /* ---------- v3.3 Timeline, Mi aprendizaje, Notificaciones, Mensajes & Portal Fixes ---------- */
+
+  /* 1. Override theme_moove & Bootstrap 5 light surface variables at root */
+  :root,
+  [data-bs-theme="light"],
+  body {
+    --moove-bg-white: rgba(12, 16, 26, 0.72) !important;
+    --moove-gray-bg: rgba(255, 255, 255, 0.06) !important;
+    --moove-navbar-bg-color: rgba(10, 14, 22, 0.44) !important;
+    --moove-link-color: #7dd3fc !important;
+    --bs-body-bg: transparent !important;
+    --bs-body-bg-rgb: 12, 16, 24 !important;
+    --bs-body-color: #f8fafc !important;
+    --bs-secondary-color: #cbd5e1 !important;
+    --bs-tertiary-bg: rgba(255, 255, 255, 0.07) !important;
+    --bs-secondary-bg: rgba(255, 255, 255, 0.06) !important;
+    --bs-border-color: rgba(255, 255, 255, 0.13) !important;
+    --bs-border-color-translucent: rgba(255, 255, 255, 0.14) !important;
+    --bs-list-group-bg: rgba(255, 255, 255, 0.04) !important;
+    --bs-list-group-color: #f8fafc !important;
+    --bs-list-group-border-color: rgba(255, 255, 255, 0.12) !important;
+    --bs-list-group-action-color: #e2e8f0 !important;
+    --bs-list-group-action-hover-color: #ffffff !important;
+    --bs-list-group-action-hover-bg: rgba(255, 255, 255, 0.1) !important;
+    --bs-list-group-action-active-color: #ffffff !important;
+    --bs-list-group-action-active-bg: rgba(255, 255, 255, 0.14) !important;
+    --bs-list-group-active-bg: rgba(34, 197, 94, 0.3) !important;
+    --bs-list-group-active-border-color: rgba(74, 222, 128, 0.55) !important;
+    --bs-popover-bg: rgba(12, 16, 26, 0.9) !important;
+    --bs-dropdown-bg: rgba(12, 16, 26, 0.9) !important;
+    --bs-modal-bg: rgba(12, 16, 26, 0.9) !important;
+    --bs-card-bg: transparent !important;
+  }
+
+  /* 2. Timeline ("Línea de tiempo") & Bootstrap .list-group-item (FIX white rows!) */
+  .block_timeline .paged-content-page-container,
+  .block_timeline [data-region="event-list-wrapper"],
+  .block_timeline [data-region="event-list-content"],
+  .block_timeline [data-region="event-list-content-date"] + .list-group,
+  .block_timeline .list-group,
+  [data-region="timeline"] .list-group {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .list-group-item,
+  .list-group-item.timeline-event-list-item,
+  .block_timeline .list-group-item,
+  [data-region="event-list-item"] {
+    background: rgba(255, 255, 255, 0.045) !important;
+    background-color: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    border-radius: 10px !important;
+    color: var(--mc-text) !important;
+    margin-bottom: 6px !important;
+    padding: 0.7rem 0.95rem !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+  }
+  .list-group-item:hover,
+  .list-group-item.timeline-event-list-item:hover,
+  .block_timeline .list-group-item:hover,
+  [data-region="event-list-item"]:hover {
+    background: rgba(255, 255, 255, 0.09) !important;
+    background-color: rgba(255, 255, 255, 0.09) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+  }
+  /* Remove redundant inner bottom divider inside rounded timeline pill rows */
+  .timeline-event-list-item > .pt-2.border-bottom,
+  [data-region="event-list-item"] > .border-bottom {
+    display: none !important;
+  }
+  /* Date headers inside Timeline */
+  .block_timeline [data-region="event-list-content-date"],
+  .block_timeline [data-region="event-list-content-date"] h5,
+  .block_timeline h5[data-region="event-list-content-date"] {
+    color: #f8fafc !important;
+    font-weight: 600 !important;
+    margin-top: 0.9rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+  /* Timeline event timestamps, subtitles & links */
+  .timeline-event-list-item small,
+  .timeline-event-list-item .text-right,
+  .timeline-event-list-item .text-end,
+  .timeline-event-list-item .text-muted {
+    color: #cbd5e1 !important;
+  }
+  .timeline-event-list-item .event-name a {
+    color: var(--mc-link) !important;
+    font-weight: 600 !important;
+  }
+  .timeline-event-list-item .event-name a:hover {
+    color: var(--mc-link-hover) !important;
+  }
+  /* Overdue pill ("Atrasados") stays vivid readable red */
+  .badge.bg-danger,
+  .badge-danger,
+  .badge.rounded-pill.bg-danger {
+    background: rgba(220, 38, 38, 0.88) !important;
+    background-color: rgba(220, 38, 38, 0.88) !important;
+    border: 1px solid rgba(248, 113, 113, 0.5) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+  }
+  /* Timeline right-side action button ("Añadir entrega") */
+  .timeline-action-button .btn,
+  .timeline-action-button a.btn,
+  .timeline-event-list-item .event-action a,
+  .timeline-event-list-item a.list-group-item-action {
+    background: rgba(255, 255, 255, 0.1) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 8px !important;
+    color: #f8fafc !important;
+    padding: 0.32rem 0.8rem !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+  }
+  .timeline-action-button .btn:hover,
+  .timeline-action-button a.btn:hover,
+  .timeline-event-list-item .event-action a:hover,
+  .timeline-event-list-item a.list-group-item-action:hover {
+    background: rgba(34, 197, 94, 0.32) !important;
+    background-color: rgba(34, 197, 94, 0.32) !important;
+    border-color: rgba(74, 222, 128, 0.65) !important;
+    color: #ffffff !important;
+  }
+  /* Keep .list-group-item-action links (when NOT a button) crisp */
+  a.list-group-item-action:not(.btn) {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #e2e8f0 !important;
+  }
+  a.list-group-item-action:not(.btn):hover,
+  a.list-group-item-action:not(.btn):focus {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+  }
+  /* "Mostrar más actividades" button */
+  .block_timeline [data-action="more-events"],
+  .block_timeline .btn-outline-secondary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    color: #f8fafc !important;
+    border-radius: 8px !important;
+  }
+  .block_timeline [data-action="more-events"]:hover,
+  .block_timeline .btn-outline-secondary:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+  }
+
+  /* 3. "Mi aprendizaje", "Notificaciones" & "Mensajes" Popovers (FIX white header/rows/footer!) */
+  .popover-region .popover-region-container,
+  .popover-region-mylearning .popover-region-container,
+  .popover-region-notifications .popover-region-container,
+  .popover-region-messages .popover-region-container {
+    background: rgba(12, 16, 26, 0.9) !important;
+    background-color: rgba(12, 16, 26, 0.9) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: var(--mc-radius) !important;
+    backdrop-filter: blur(22px) saturate(150%) !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5) !important;
+    color: var(--mc-text) !important;
+    overflow: hidden !important;
+  }
+  /* Match upward caret pointer triangle to dark glass popover */
+  .popover-region-toggle::before {
+    border-bottom-color: rgba(255, 255, 255, 0.24) !important;
+  }
+  .popover-region-toggle::after {
+    border-bottom-color: rgba(12, 16, 26, 0.9) !important;
+  }
+
+  /* Popover header ("Mi aprendizaje" / "Notificaciones" / "Mensajes") */
+  .popover-region .popover-region-container .popover-region-header-container,
+  .popover-region-mylearning .popover-region-container .popover-region-header-container,
+  .popover-region-notifications .popover-region-container .popover-region-header-container,
+  .popover-region-messages .popover-region-container .popover-region-header-container,
+  .popover-region-header-container {
+    background: rgba(255, 255, 255, 0.06) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    color: #f8fafc !important;
+  }
+  .popover-region-header-text,
+  .popover-region-header-actions,
+  .popover-region-header-actions a,
+  .popover-region-header-actions button,
+  .popover-region-header-actions .icon,
+  .popover-region-header-actions i {
+    color: #e2e8f0 !important;
+    fill: #e2e8f0 !important;
+  }
+  .popover-region-header-actions a:hover .icon,
+  .popover-region-header-actions a:hover i,
+  .popover-region-header-actions button:hover .icon {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+  }
+
+  /* Popover body & scrolling container */
+  .popover-region-content-container,
+  .popover-region-content,
+  .all-learning,
+  .all-notifications,
+  .popover-region-messages .messages,
+  .popover-region-content-container .empty-message {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--mc-text) !important;
+  }
+  .popover-region-content-container .empty-message {
+    color: var(--mc-text-muted) !important;
+    padding: 1.5rem 1rem !important;
+  }
+
+  /* Popover rows (courses in "Mi aprendizaje" + notification/message entries) */
+  .content-item-container,
+  .content-item-container.unread,
+  .content-item-container.mylearning,
+  .popover-region-mylearning .popover-region-container .popover-region-content-container .content-item-container,
+  .popover-region-mylearning .popover-region-container .popover-region-content-container .content-item-container.unread,
+  .popover-region-notifications .popover-region-container .popover-region-content-container .content-item-container,
+  .popover-region-notifications .popover-region-container .popover-region-content-container .content-item-container.unread,
+  .popover-region-messages .popover-region-container .popover-region-content-container .content-item-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    color: var(--mc-text) !important;
+  }
+  .popover-region-notifications .popover-region-container .popover-region-content-container .content-item-container.unread,
+  .popover-region-messages .popover-region-container .popover-region-content-container .content-item-container.unread {
+    background: rgba(56, 189, 248, 0.11) !important;
+    background-color: rgba(56, 189, 248, 0.11) !important;
+  }
+  .content-item-container:hover,
+  .content-item-container.unread:hover,
+  .popover-region-mylearning .popover-region-container .popover-region-content-container .content-item-container:hover,
+  .popover-region-mylearning .content-item-container.mylearning:hover,
+  .popover-region-notifications .popover-region-container .popover-region-content-container .content-item-container:hover,
+  .popover-region-messages .popover-region-container .popover-region-content-container .content-item-container:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+  }
+  .content-item-container .content-item-body h3,
+  .content-item-container .content-item-body .h3,
+  .content-item-container .content-item-body .notification-message,
+  .popover-region-mylearning .content-item-container.mylearning a,
+  .popover-region-mylearning .content-item-container.mylearning h3 {
+    color: #f8fafc !important;
+    font-weight: 500 !important;
+  }
+  .content-item-container .content-item-footer .timestamp,
+  .popover-region-mylearning .content-item-container.mylearning .timestamp,
+  .popover-region-mylearning .content-item-container.mylearning small {
+    color: #cbd5e1 !important;
+  }
+  .popover-region-mylearning .content-item-container.mylearning .content-item .image img {
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  /* Keep course/status indicator icon colors inside "Mi aprendizaje" (do not turn green dot white!) */
+  .popover-region-mylearning .content-item-container.mylearning img.icon,
+  .popover-region-mylearning .content-item-container.mylearning .fa-circle,
+  .popover-region-mylearning .content-item-container.mylearning .text-success {
+    filter: none !important;
+  }
+
+  /* Popover footer ("Mis cursos" / "Ver todo") */
+  .popover-region-footer-container,
+  .popover-region .popover-region-footer-container,
+  .popover-region-mylearning .popover-region-footer-container,
+  .popover-region-notifications .popover-region-footer-container,
+  .popover-region-messages .popover-region-footer-container,
+  .popover-region .see-all-link,
+  .popover-region .see-all-link .popover-region-footer-container {
+    background: rgba(255, 255, 255, 0.06) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border-top: 1px solid var(--mc-glass-border) !important;
+    color: var(--mc-link) !important;
+    text-decoration: none !important;
+  }
+  .popover-region .see-all-link:hover .popover-region-footer-container,
+  .popover-region-footer-container:hover {
+    background: rgba(255, 255, 255, 0.13) !important;
+    background-color: rgba(255, 255, 255, 0.13) !important;
+    color: #bae6fd !important;
+  }
+  .popover-region-seeall-text {
+    color: inherit !important;
+    font-weight: 500 !important;
+  }
+
+  /* 4. Right-hand Message Drawer (.message-app) */
+  .message-app,
+  [data-region="right-hand-drawer"].drawer,
+  [data-region="right-hand-drawer"].drawer .footer-container,
+  .message-app .header-container,
+  .message-app .body-container,
+  .message-app .footer-container {
+    background: rgba(12, 16, 26, 0.88) !important;
+    background-color: rgba(12, 16, 26, 0.88) !important;
+    border-color: var(--mc-glass-border) !important;
+    color: var(--mc-text) !important;
+  }
+  .message-app .message.received {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #f8fafc !important;
+    border: 1px solid var(--mc-glass-border) !important;
+  }
+  .message-app .message.send {
+    background: rgba(34, 197, 94, 0.28) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(74, 222, 128, 0.45) !important;
+  }
+  .message-app .list-group .list-group-item {
+    background: transparent !important;
+    border-color: var(--mc-glass-border) !important;
+  }
+  .message-app .list-group .list-group-item:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+  }
+
+  /* 5. Calendar full-page polish (hover, today circle, eventlist cards) */
+  .maincalendar .calendarmonth .clickable:hover,
+  body[data-bs-theme="dark"] .maincalendar .calendarmonth .clickable:hover,
+  .block .minicalendar td.clickable:not(.today):hover .day-number-circle {
+    background: rgba(255, 255, 255, 0.1) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .maincalendar .calendarmonth td.today .day-number-circle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    background: #22c55e !important;
+    background-color: #22c55e !important;
+    color: #052e16 !important;
+    font-weight: 700 !important;
+    border-radius: 50% !important;
+    vertical-align: middle !important;
+  }
+  .maincalendar .calendarmonth td.today .day-number-circle *,
+  .maincalendar .calendarmonth td.today a.day {
+    color: #052e16 !important;
+    text-decoration: none !important;
+  }
+  .maincalendar .calendarmonth td .day-number-circle {
+    color: #f8fafc !important;
+  }
+  .maincalendar .eventlist .event,
+  .maincalendar .eventlist .card {
+    background: var(--mc-glass-bg-card) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    border-radius: var(--mc-radius) !important;
+  }
+  .maincalendar .calendar-controls .current {
+    color: #f8fafc !important;
+  }
+
+  /* 6. Portal selector page (educacionadistancia.juntadeandalucia.es/centros/) */
+  .header-ayesa {
+    background: rgba(10, 18, 36, 0.42) !important;
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    backdrop-filter: blur(18px) saturate(140%) !important;
+    border-radius: 14px !important;
+    padding: 0.75rem 1.25rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  .header-ayesa .d-flex {
+    align-items: center !important;
+  }
+  .header-ayesa .col-logo {
+    background: rgba(248, 250, 252, 0.92) !important;
+    border-radius: 12px !important;
+    padding: 6px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    align-self: center !important;
+    height: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  .header-ayesa .col-logo .logo,
+  .header-ayesa .col-logo img {
+    filter: none !important;
+    max-height: 44px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .header-ayesa .col-andalucia img {
+    filter: brightness(0) invert(0.95) !important;
+    max-height: 56px !important;
+    width: auto !important;
+    display: block !important;
+  }
+  #page-login-index .container.panel-login:has(.new-platforms-block) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+  .new-platforms-block .panel,
+  .new-platforms-block .panel-primary,
+  .new-platforms-block .panel-body-cauce {
+    background: rgba(12, 16, 26, 0.48) !important;
+    background-color: rgba(12, 16, 26, 0.48) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: 18px !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    overflow: hidden !important;
+    color: #f8fafc !important;
+  }
+  .new-platforms-block .panel-body-cauce {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+  }
+  .new-platforms-block .panel-heading {
+    background: rgba(22, 163, 74, 0.34) !important;
+    background-color: rgba(22, 163, 74, 0.34) !important;
+    border-bottom: 1px solid rgba(74, 222, 128, 0.38) !important;
+    padding: 0.9rem 1.25rem !important;
+    color: #ffffff !important;
+  }
+  .new-platforms-block .panel-title {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+  }
+  .new-platforms-block .jumbotron {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #f8fafc !important;
+    padding: 1.5rem 1rem 1rem 1rem !important;
+  }
+  .new-platforms-block .jumbotron h3,
+  .new-platforms-block .jumbotron p,
+  .new-platforms-block .jumbotron small {
+    color: #f8fafc !important;
+  }
+  .new-platforms-block .interactive-map #map {
+    filter: invert(0.88) brightness(0.95) opacity(0.5) !important;
+  }
+  .new-platforms-block .interactive-map .map-pointer > span {
+    color: #f8fafc !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85) !important;
+  }
+  .new-platforms-block .interactive-map a.map-pointer:hover,
+  .new-platforms-block .interactive-map a.map-pointer:focus {
+    background: rgba(255, 255, 255, 0.14) !important;
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(125, 211, 252, 0.5) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+  }
+  .new-platforms-block .interactive-map a.map-pointer:hover > span {
+    color: #7dd3fc !important;
+  }
+
+  /* 7. Mod Chooser & YUI Dialogues */
+  .moodle-dialogue-base .moodle-dialogue-wrap,
+  .jschooser .choosercontainer #chooseform .instruction,
+  .jschooser .choosercontainer #chooseform .typesummary,
+  .choosercontainer #chooseform .submitbuttons,
+  .choosercontainer #chooseform .selected,
+  .modchoosercontent .optionscontainer .option.selected,
+  .modchoosercontent .optionscontainer .option:not(.selected):hover {
+    background: rgba(12, 16, 26, 0.84) !important;
+    background-color: rgba(12, 16, 26, 0.84) !important;
+    border-color: var(--mc-glass-border-strong) !important;
+    color: #f8fafc !important;
+  }
 }
 
 /* ==========================================================================

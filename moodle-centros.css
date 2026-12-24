@@ -2324,6 +2324,410 @@
     border-color: var(--mc-glass-border-strong) !important;
     color: #f8fafc !important;
   }
+
+  /* ---------- v3.4 Full-Button Visual Audit Fixes ---------- */
+
+  /* 1. Recursos de interés / Contraseña olvidada (#page-login-forgot_password) */
+  #page-login-forgot_password #topofscroll,
+  #page-login-forgot_password .row-info-acceso,
+  #page-login-forgot_password .row-info-acceso > div,
+  #page-login-forgot_password .card-info-acceso,
+  #page-login-forgot_password .panel-forgot-login,
+  #page-login-forgot_password .block-instructions,
+  #page-login-forgot_password .card-info-acceso-align {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    color: #f8fafc !important;
+  }
+  #page-login-forgot_password .block-instructions .panel,
+  #page-login-forgot_password .block-instructions .panel-primary {
+    background: rgba(12, 16, 26, 0.56) !important;
+    background-color: rgba(12, 16, 26, 0.56) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    overflow: hidden !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4) !important;
+  }
+  #page-login-forgot_password .block-instructions .panel-heading,
+  #page-login-forgot_password .block-instructions .panel-title {
+    background: rgba(35, 64, 123, 0.72) !important;
+    background-color: rgba(35, 64, 123, 0.72) !important;
+    border-bottom: 3px solid rgba(125, 211, 252, 0.55) !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+  #page-login-forgot_password .block-instructions .panel-body {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #e2e8f0 !important;
+    padding: 0.75rem 1.25rem 1.25rem 1.25rem !important;
+  }
+  #page-login-forgot_password .block-instructions .list-group-item {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    color: var(--mc-link) !important;
+  }
+  #page-login-forgot_password .block-instructions .list-group-item:hover {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border-color: rgba(125, 211, 252, 0.45) !important;
+  }
+  #page-login-forgot_password .btn,
+  #page-login-forgot_password a.btn,
+  #page-login-forgot_password button {
+    background: rgba(255, 255, 255, 0.1) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    color: #f8fafc !important;
+    border-radius: 8px !important;
+  }
+  #page-login-forgot_password .btn:hover,
+  #page-login-forgot_password a.btn:hover,
+  #page-login-forgot_password button:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+  }
+
+  /* 2. Left Course Index Drawer Header & icons (.drawerheader) */
+  .drawerheader,
+  .drawer-left .drawerheader,
+  .drawer-right .drawerheader,
+  #theme_boost-drawers-courseindex .drawerheader,
+  #theme_boost-drawers-blocks .drawerheader {
+    background: rgba(10, 14, 22, 0.72) !important;
+    background-color: rgba(10, 14, 22, 0.72) !important;
+    border-bottom: 1px solid var(--mc-glass-border) !important;
+    color: #f8fafc !important;
+    backdrop-filter: blur(18px) saturate(140%) !important;
+  }
+  .drawerheader .btn,
+  .drawerheader .btn-icon,
+  .drawerheader .drawertoggle,
+  .drawerheader .icon,
+  .drawerheader i,
+  .drawerheader a {
+    color: #f1f5f9 !important;
+    fill: #f1f5f9 !important;
+  }
+  .drawerheader .btn:hover,
+  .drawerheader .btn-icon:hover,
+  .drawerheader .drawertoggle:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+  }
+
+  /* 3. Modal Close "×" button visible on ALL dark glass modals */
+  .btn-close,
+  .modal-header .btn-close,
+  .modal-dialog .btn-close,
+  .toast .btn-close {
+    filter: invert(1) grayscale(100%) brightness(220%) !important;
+    opacity: 0.85 !important;
+    background-color: transparent !important;
+    border: none !important;
+  }
+  .btn-close:hover,
+  .modal-header .btn-close:hover {
+    opacity: 1 !important;
+  }
+  .modal-header .close,
+  .moodle-dialogue-base .closebutton {
+    color: #f8fafc !important;
+    opacity: 0.85 !important;
+    text-shadow: none !important;
+  }
+
+  /* 4. Calendar Event Detail Modal Headers (replace pastel peach/lilac!) */
+  .modal-header.calendar_event_course,
+  .modal-header.calendar_event_site,
+  .modal-header.calendar_event_category,
+  .modal-header.calendar_event_group,
+  .modal-header.calendar_event_user,
+  .modal-header.calendar_event_other,
+  [data-region="event-type-course"] .modal-header,
+  [data-region="event-type-site"] .modal-header,
+  [data-region="event-type-category"] .modal-header,
+  [data-region="event-type-group"] .modal-header,
+  [data-region="event-type-user"] .modal-header,
+  [data-region="event-type-other"] .modal-header {
+    background: rgba(15, 20, 32, 0.92) !important;
+    background-color: rgba(15, 20, 32, 0.92) !important;
+    color: #f8fafc !important;
+    border-bottom: 2px solid rgba(251, 146, 60, 0.75) !important;
+  }
+  .modal-header.calendar_event_site,
+  [data-region="event-type-site"] .modal-header {
+    border-bottom-color: rgba(74, 222, 128, 0.75) !important;
+  }
+  .modal-header.calendar_event_category,
+  [data-region="event-type-category"] .modal-header {
+    border-bottom-color: rgba(192, 132, 252, 0.75) !important;
+  }
+  .modal-header.calendar_event_group,
+  [data-region="event-type-group"] .modal-header {
+    border-bottom-color: rgba(250, 204, 21, 0.75) !important;
+  }
+  .modal-header.calendar_event_user,
+  [data-region="event-type-user"] .modal-header {
+    border-bottom-color: rgba(96, 165, 250, 0.75) !important;
+  }
+  .modal-header.calendar_event_other,
+  [data-region="event-type-other"] .modal-header {
+    border-bottom-color: rgba(148, 163, 184, 0.75) !important;
+  }
+  .modal-header[class*="calendar_event_"] .modal-title,
+  .modal-header[class*="calendar_event_"] h5,
+  .modal-header[class*="calendar_event_"] .icon {
+    color: #f8fafc !important;
+  }
+
+  /* 5. Calendar "Próximos eventos" dark invisible card header icon */
+  .maincalendar .eventlist .card-header img.icon,
+  .maincalendar .eventlist .event .card-header img.icon,
+  .maincalendar .eventlist .event img.icon {
+    filter: brightness(0) invert(0.92) !important;
+    opacity: 0.9 !important;
+  }
+
+  /* 6. Loading skeleton bars (.bg-pulse-grey) in dark glass */
+  .bg-pulse-grey {
+    background: rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 10px !important;
+  }
+
+  /* 7. Accessibility modal font selector pills */
+  .modal-body .accessibilitybar,
+  .modal-body #fonttype,
+  .modal-body .list-group-item-action,
+  .moove-accessibility-modal .list-group-item,
+  #accessibility-modal .list-group-item,
+  .modal-body select#fonttype,
+  .modal-body select[name="fonttype"] {
+    background: rgba(255, 255, 255, 0.06) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--mc-glass-border) !important;
+    color: #f8fafc !important;
+    border-radius: 10px !important;
+  }
+  .modal-body select#fonttype option,
+  .modal-body select[name="fonttype"] option {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    margin: 2px 0 !important;
+  }
+  .modal-body select#fonttype option:checked,
+  .modal-body select[name="fonttype"] option:checked {
+    background: rgba(34, 197, 94, 0.45) !important;
+    color: #ffffff !important;
+  }
+  /* Accessibility modal uses ul/li or button options without tight clipping */
+  .modal-content .fonttype-select,
+  .modal-body ul.list-unstyled li a,
+  .modal-body .btn-group .btn {
+    border-radius: 8px !important;
+  }
+  .modal-content #accessibilityform .form-control,
+  .modal-content #accessibility-form .form-control,
+  .modal-content form[id*="accessibility"] select,
+  .modal-content .modal-body select[size] {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: 10px !important;
+    color: #f8fafc !important;
+    padding: 6px !important;
+  }
+  .modal-content .modal-body select[size] option {
+    background: transparent !important;
+    color: #f8fafc !important;
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+  }
+  .modal-content .modal-body select[size] option:checked {
+    background: rgba(34, 197, 94, 0.35) !important;
+    color: #ffffff !important;
+  }
+
+  /* 8. "Mis libros" button spacing & radius (match any block_gestion_libros markup) */
+  [data-block*="libros"] .btn,
+  [data-block*="libros"] button,
+  [data-block*="libros"] input[type="button"],
+  [data-block*="libros"] input[type="submit"],
+  [data-block*="libros"] a,
+  .block_gestion_libros .btn,
+  .block_gestion_libros button,
+  .block_gestion_libros input[type="button"],
+  .block_gestion_libros input[type="submit"],
+  .block_gestion_libros a,
+  .drawer-right .block .card-text button,
+  .drawer-right .block .card-text input[type="button"],
+  .drawer-right .block .card-text input[type="submit"],
+  a[href*="gestion_libros"],
+  form[action*="gestion_libros"] button,
+  form[action*="gestion_libros"] input[type="submit"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    color: #f8fafc !important;
+    border-radius: 8px !important;
+    padding: 0.28rem 0.7rem !important;
+    margin: 4px 6px 0 0 !important;
+    text-decoration: none !important;
+    font-size: 0.85rem !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+  }
+  [data-block*="libros"] button:hover,
+  [data-block*="libros"] a:hover,
+  .block_gestion_libros button:hover,
+  .block_gestion_libros a:hover,
+  .drawer-right .block .card-text button:hover,
+  a[href*="gestion_libros"]:hover,
+  form[action*="gestion_libros"] button:hover,
+  form[action*="gestion_libros"] input[type="submit"]:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(125, 211, 252, 0.5) !important;
+    color: #ffffff !important;
+  }
+
+  /* 9. Footer "Reiniciar tour para usuario en esta página" clipping fix */
+  #page-footer,
+  footer#page-footer {
+    padding-bottom: 1.5rem !important;
+    overflow: visible !important;
+  }
+  #page-footer .tool_usertours-resettourcontainer {
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: 0.5rem !important;
+    padding-bottom: 0.35rem !important;
+    background: transparent !important;
+  }
+  #page-footer .tool_usertours-resettourcontainer .usertour a {
+    color: var(--mc-link) !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* 10. Mini-calendar in right sidebar: prevent "Dom" wrapping to "Do / m" & keep month header crisp */
+  .block_calendar_month table.calendartable,
+  .drawer-right table.calendartable,
+  .drawer-right .minicalendar {
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+  .block_calendar_month table.calendartable th,
+  .block_calendar_month table.calendartable th *,
+  .drawer-right table.calendartable th,
+  .drawer-right table.calendartable th *,
+  .drawer-right .minicalendar th,
+  .drawer-right .minicalendar th *,
+  .block .minicalendar th,
+  .block .minicalendar td {
+    padding: 3px 0px !important;
+    font-size: 0.66rem !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    text-align: center !important;
+  }
+  .block_calendar_month .calendar-controls,
+  .drawer-right .calendar-controls {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    padding: 4px 0 !important;
+  }
+  .block_calendar_month .calendar-controls .current,
+  .drawer-right .calendar-controls .current,
+  .block .minicalendar .calendar-controls .current {
+    font-size: 0.84rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+  .block_calendar_month .calendar-controls a.arrow_link,
+  .drawer-right .calendar-controls a.arrow_link {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* 11. Archivos privados (filemanager) toolbar white buttons -> dark glass */
+  .filemanager-toolbar .fp-btn-add a,
+  .filemanager-toolbar .fp-btn-mkdir a,
+  .filemanager-toolbar .fp-btn-download a,
+  .filemanager-toolbar .fp-btn-delete a,
+  .filemanager-toolbar .fp-tb-manage a,
+  .filemanager-toolbar .fp-vb-icons,
+  .filemanager-toolbar .fp-vb-details,
+  .filemanager-toolbar .fp-vb-tree,
+  .fp-toolbar .fp-btn-add a,
+  .fp-toolbar .fp-btn-mkdir a,
+  .fp-toolbar .fp-btn-download a,
+  .fp-toolbar .fp-btn-delete a {
+    background: rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--mc-glass-border-strong) !important;
+    border-radius: 8px !important;
+    color: #f8fafc !important;
+  }
+  .filemanager-toolbar .fp-btn-add a:hover,
+  .filemanager-toolbar .fp-btn-mkdir a:hover,
+  .filemanager-toolbar .fp-btn-download a:hover,
+  .filemanager-toolbar .fp-btn-delete a:hover,
+  .fp-toolbar .fp-btn-add a:hover,
+  .fp-toolbar .fp-btn-mkdir a:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: rgba(125, 211, 252, 0.5) !important;
+  }
+  .filemanager-toolbar .fp-btn-add a .icon,
+  .filemanager-toolbar .fp-btn-mkdir a .icon,
+  .filemanager-toolbar .fp-btn-download a .icon,
+  .filemanager-toolbar .fp-btn-delete a .icon,
+  .filemanager-toolbar .fp-btn-add a img,
+  .filemanager-toolbar .fp-btn-mkdir a img,
+  .fp-toolbar .fp-btn-add a .icon,
+  .fp-toolbar .fp-btn-mkdir a .icon {
+    filter: brightness(0) invert(0.95) !important;
+    color: #f8fafc !important;
+  }
+
+  /* 12. Subtle polish: Lista view align, dropdown opacity & Actividades chevrons */
+  .block_myoverview ul.list-group,
+  [data-region="courses-view"] ul.list-group {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+  }
+  .dropdown-menu {
+    background: rgba(12, 16, 26, 0.94) !important;
+    background-color: rgba(12, 16, 26, 0.94) !important;
+    backdrop-filter: blur(22px) saturate(150%) !important;
+  }
+  .icons-collapse-expand .icon,
+  .icons-collapse-expand .expanded-icon .icon,
+  .icons-collapse-expand .collapsed-icon .icon,
+  a.icons-collapse-expand i {
+    color: #e2e8f0 !important;
+    opacity: 0.9 !important;
+  }
+  .footer-content-popover,
+  .popover.footer-popover,
+  .popover-body {
+    max-height: 75vh !important;
+    overflow-y: auto !important;
+  }
 }
 
 /* ==========================================================================
